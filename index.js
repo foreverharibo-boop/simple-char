@@ -14,6 +14,7 @@ const BLOCK_ID = 'rm_print_characters_block';
 const defaultSettings = {
     enabled: true,
     theme: 'soft',
+    twoLineNames: false,
     useCustomAccent: false,
     accentColor: '#c8a0e6',
     useCustomCardColor: false,
@@ -55,6 +56,7 @@ function applyTheme() {
     const settings = getSettings();
     const block = document.getElementById(BLOCK_ID);
     if (!block) return;
+    setClass(block, 'sc-two-line-names', !!settings.twoLineNames);
     for (const t of [...THEMES, ...Object.keys(RETIRED_THEMES)]) {
         setClass(block, 'sc-theme-' + t, settings.theme === t);
     }
@@ -187,6 +189,7 @@ function observeBlock() {
         const settings = getSettings();
         setClass(block, 'sc-enabled', !!settings.enabled);
         if (settings.enabled) {
+            setClass(block, 'sc-two-line-names', !!settings.twoLineNames);
             for (const t of [...THEMES, ...Object.keys(RETIRED_THEMES)]) setClass(block, 'sc-theme-' + t, settings.theme === t);
             scheduleSize();
         }
@@ -244,6 +247,10 @@ async function addSettingsPanel() {
                             <option value="bare-black">Bare Black ⬛</option>
                         </select>
                     </label>
+                    <label class="simple-setting-row" for="sc-two-line-names">
+                        <span>긴 이름 두 줄 표시</span>
+                        <input id="sc-two-line-names" type="checkbox" role="switch">
+                    </label>
                     <div class="simple-setting-size">
                         <div class="simple-setting-size-label">
                             <label for="sc-card-min">카드 크기</label>
@@ -278,6 +285,7 @@ async function addSettingsPanel() {
     const $enabled = $('#sc-enabled');
     const $controls = $('#sc-controls');
     const $theme = $('#sc-theme');
+    const $twoLineNames = $('#sc-two-line-names');
     const $useAccent = $('#sc-use-accent');
     const $accent = $('#sc-accent-color');
     const $useCard = $('#sc-use-card');
@@ -286,6 +294,7 @@ async function addSettingsPanel() {
     $enabled.prop('checked', settings.enabled);
     $controls.prop('disabled', !settings.enabled);
     $theme.val(settings.theme);
+    $twoLineNames.prop('checked', settings.twoLineNames);
     $useAccent.prop('checked', settings.useCustomAccent);
     $accent.val(settings.accentColor).prop('disabled', !settings.useCustomAccent);
     $useCard.prop('checked', settings.useCustomCardColor);
@@ -296,6 +305,11 @@ async function addSettingsPanel() {
         $controls.prop('disabled', !settings.enabled);
         saveSettingsDebounced();
         applyEnabledState();
+    });
+    $twoLineNames.on('change', function () {
+        settings.twoLineNames = $(this).prop('checked');
+        saveSettingsDebounced();
+        applyTheme();
     });
     $theme.on('change', function () {
         settings.theme = $(this).val();

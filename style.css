@@ -911,3 +911,19 @@
     opacity: 0.4;
     cursor: default;
 }
+
+/* Optional name wrapping. The native one-line rule remains the default;
+   only character names are clamped, not the additional-info/memo row. */
+#rm_print_characters_block.sc-enabled.sc-two-line-names .entity_block .ch_name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.3;
+    max-height: 2.6em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
