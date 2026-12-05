@@ -50,7 +50,8 @@
 
 /* ---- Magazine preset (photo bg + text overlay) ----------- */
 #rm_print_characters_block.sc-enabled.sc-theme-magazine {
-    --sc-radius: 14px;
+    --sc-radius: 4px;
+    --sc-magazine-edge: rgba(0, 0, 0, 0.75);
     --sc-card-bg: #000;
     --sc-card-bg-hover: #000;
     --sc-card-bg-active: #000;
@@ -418,6 +419,30 @@
     height: auto !important;
     overflow: hidden !important;
     justify-content: flex-start;
+    border: 0 !important;
+    border-radius: var(--sc-radius) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    isolation: isolate;
+}
+/* A single overlaid 1px frame avoids stacked avatar/card borders and
+   does not subtract space from the photo's 3:4 sizing. */
+#rm_print_characters_block.sc-enabled.sc-theme-magazine .entity_block::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    border: 1px solid var(--sc-magazine-edge);
+    border-radius: inherit;
+    background: none;
+    pointer-events: none;
+}
+#rm_print_characters_block.sc-enabled.sc-theme-magazine .entity_block.selected {
+    --sc-magazine-edge: var(--sc-accent);
+}
+#rm_print_characters_block.sc-enabled.sc-theme-magazine .entity_block.selected::after {
+    z-index: 3;
 }
 #rm_print_characters_block.sc-enabled.sc-theme-magazine .entity_block .avatar {
     display: block !important;
@@ -427,7 +452,11 @@
     border-radius: 0 !important;
     margin: 0;
 }
+#rm_print_characters_block.sc-enabled.sc-theme-magazine .entity_block .avatar,
 #rm_print_characters_block.sc-enabled.sc-theme-magazine .entity_block .avatar img {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
     border-radius: 0 !important;
 }
 #rm_print_characters_block.sc-enabled.sc-theme-magazine .character_select_container {
