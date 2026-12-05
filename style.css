@@ -740,15 +740,17 @@
 
 /* Compact settings: inherit the active SillyTavern theme. */
 .simple-character-settings .inline-drawer-content {
-    padding: 4px 12px 12px;
+    padding: 2px 8px 6px;
     box-sizing: border-box;
+    font-size: 0.88em;
+    line-height: 1.35;
 }
 .simple-character-settings .simple-setting-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    min-height: 44px;
+    gap: 8px;
+    min-height: 32px;
     margin: 0;
     text-align: left;
 }
@@ -767,65 +769,109 @@
 }
 .simple-character-settings input[type="checkbox"] {
     flex: 0 0 auto;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     margin: 0;
 }
 .simple-character-settings .simple-setting-row select {
-    flex: 0 1 170px;
+    flex: 0 1 150px;
     min-width: 0;
     max-width: 65%;
     width: 65%;
+    min-height: 28px;
+    height: 28px;
     margin: 0;
-    padding: 6px 8px;
-    border-radius: 8px;
+    padding: 2px 6px;
+    border-radius: 6px;
     color: inherit;
     font-family: inherit;
     font-size: inherit;
+    line-height: 1.2;
 }
 .simple-character-settings .simple-setting-size {
-    padding: 10px 0;
+    padding: 6px 0 4px;
 }
 .simple-character-settings .simple-setting-size-label {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 4px;
+    gap: 8px;
+    margin-bottom: 0;
 }
 .simple-character-settings .simple-setting-size-label output {
     opacity: 0.75;
-    font-size: 0.85em;
+    font-size: 0.9em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
-.simple-character-settings input[type="range"] {
+.simple-character-settings .simple-setting-size input[type="range"] {
     display: block;
     width: 100%;
     min-width: 0;
-    min-height: 28px;
+    height: 20px !important;
+    min-height: 20px !important;
     margin: 0;
+    padding: 0 !important;
+    border: none;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+.simple-character-settings .simple-setting-size input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border: none;
+    border-radius: 999px;
+    background: var(--SmartThemeQuoteColor, currentColor);
+    box-shadow: none;
+}
+.simple-character-settings .simple-setting-size input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border: none;
+    border-radius: 50%;
+    background: var(--SmartThemeBodyColor, currentColor);
+    box-shadow: none;
+}
+.simple-character-settings .simple-setting-size input[type="range"]::-moz-range-track {
+    height: 4px;
+    border: none;
+    border-radius: 999px;
+    background: var(--SmartThemeQuoteColor, currentColor);
+    box-shadow: none;
+}
+.simple-character-settings .simple-setting-size input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: var(--SmartThemeBodyColor, currentColor);
+    box-shadow: none;
 }
 .simple-character-settings .simple-setting-colors {
-    padding-top: 8px;
+    padding-top: 4px;
     border-top: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 15%, transparent);
 }
 .simple-character-settings .simple-setting-colors summary {
-    min-height: 36px;
+    min-height: 28px;
     cursor: pointer;
 }
 .simple-character-settings .simple-setting-color-label {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
+    gap: 6px;
+    min-height: 32px;
     min-width: 0;
     margin: 0;
 }
 .simple-character-settings input[type="color"] {
-    width: 36px;
-    height: 32px;
-    flex: 0 0 36px;
+    width: 28px;
+    height: 24px;
+    flex: 0 0 28px;
     padding: 2px;
     margin: 0;
     border: none;
@@ -836,10 +882,3 @@
     opacity: 0.4;
     cursor: default;
 }
-@media (pointer: coarse) {
-    .simple-character-settings .simple-setting-row { min-height: 48px; }
-    .simple-character-settings .simple-setting-row select { font-size: max(16px, 1em); }
-    .simple-character-settings .simple-setting-colors summary { min-height: 44px; }
-    .simple-character-settings input[type="color"] { height: 44px; width: 44px; flex-basis: 44px; }
-}
-
